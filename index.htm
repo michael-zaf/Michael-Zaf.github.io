@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael P. Zafiropoulos</title>
+  <meta name="description" content="Personal website of Michael P. Zafiropoulos, Business Administration student at the University of Massachusetts Lowell." />
+
+  <!-- Clean sans-serif typography (Inter) with system font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       Clean, minimalist black & white academic/portfolio aesthetic
+       ========================================================================== */
+    :root {
+      --bg-page: #000000;
+      --bg-subtle: #111111;
+      --bg-pill: #18181b;
+      --text-primary: #ffffff;
+      --text-secondary: #e5e7eb;
+      --text-muted: #a1a1aa;
+      --border-light: #27272a;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --max-width: 820px;
+      --nav-height: 64px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-full: 9999px;
+      --transition: 0.2s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Layout Container
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       Top Navigation Bar
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--nav-height);
+      gap: 16px;
+    }
+
+    .site-brand {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .site-brand:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Mobile Menu Toggle Button */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .menu-toggle svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ==========================================================================
+       Hero / Profile Header Section
+       ========================================================================== */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .profile-photo-wrap {
+      flex-shrink: 0;
+    }
+
+    .profile-photo {
+      width: 156px;
+      height: 156px;
+      border-radius: var(--radius-full);
+      object-fit: cover;
+      /* Centered slightly left/upper to frame Michael cleanly */
+      object-position: 42% 26%;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      display: block;
+      background-color: var(--bg-subtle);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-name {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .hero-location {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      text-decoration: none;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .hero-link-btn:hover {
+      background-color: var(--bg-pill);
+      border-color: #52525b;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .hero-link-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Content Sections
+       ========================================================================== */
+    main {
+      padding-bottom: 64px;
+    }
+
+    .section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 72ch;
+    }
+
+    .about-text + .about-text {
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       Timeline / Entry Items (Experience, Projects, Education)
+       ========================================================================== */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+
+    .entry-title {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-date {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .entry-subheader {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-bottom: 4px;
+    }
+
+    .entry-role {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .entry-location {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .entry-bullets {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .entry-meta-line {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .entry-meta-line strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Skills Grid
+       ========================================================================== */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .skill-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-category {
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 5px 12px;
+    }
+
+    /* ==========================================================================
+       Interests Placeholder
+       ========================================================================== */
+    .interests-empty {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       Contact Section
+       ========================================================================== */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 84px;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .copy-btn:hover {
+      background-color: var(--bg-pill);
+      color: var(--text-primary);
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: #4ade80;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .copy-feedback.visible {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-wrapper {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 8px 4px;
+      }
+
+      .nav-links a.active::after {
+        display: none;
+      }
+
+      .hero {
+        padding: 40px 0 32px;
+      }
+
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .profile-photo {
+        width: 136px;
+        height: 136px;
+      }
+
+      .hero-name {
+        font-size: 1.7rem;
+      }
+
+      .hero-links {
+        justify-content: center;
+      }
+
+      .section {
+        padding: 32px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Simple Top Navigation Menu -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrapper" aria-label="Primary Navigation">
+        <a href="#top" class="site-brand">Michael P. Zafiropoulos</a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Top Profile Header with Photo -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-content">
+          <div class="profile-photo-wrap">
+            <img
+              src="photo.jpg"
+              alt="Portrait of Michael P. Zafiropoulos"
+              class="profile-photo"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x320/18181b/ffffff?text=MZ';"
+            />
+          </div>
+
+          <div class="hero-text">
+            <h1 class="hero-name">Michael P. Zafiropoulos</h1>
+            <p class="hero-subtitle">Bachelor of Science in Business Administration &middot; University of Massachusetts Lowell</p>
+            <p class="hero-location">Westwood, MA / Lowell, MA</p>
+
+            <div class="hero-links">
+              <a href="mailto:mzaf2020@gmail.com" class="hero-link-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                Email
+              </a>
+              <a
+                href="https://www.linkedin.com/in/michael-zafiropoulos-31aba1442"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-link-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="about-text">
+          I am pursuing a Bachelor of Science in Business Administration at the University of Massachusetts Lowell (Expected May 2030, GPA: 3.3), with coursework in Business Information Systems, Entrepreneurship, and Computer Information Systems.
+        </p>
+        <p class="about-text">
+          My background includes aquatics safety as a Lifeguard at Life Time, technical support as an IT Support Intern at the Westwood High School IT Help Desk (STAT), and youth sailing instruction as an Instructor in Training at Courageous Sailing.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-header">
+              <h3 class="entry-title">Life Time</h3>
+              <span class="entry-date">March 2024 &ndash; Present</span>
+            </div>
+            <div class="entry-subheader">
+              <span class="entry-role">Lifeguard</span>
+              <span class="entry-location">Westwood, MA</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Maintain safety and enforce aquatics policies across pool facilities for members of all ages during year-round shifts.</li>
+              <li>Respond calmly to safety incidents and uphold CPR, First Aid, and AED readiness standards.</li>
+              <li>Demonstrate reliability across nearly three years of employment by consistently covering peak and short-notice shifts.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-header">
+              <h3 class="entry-title">Westwood High School IT Help Desk (STAT)</h3>
+              <span class="entry-date">August 2025 &ndash; May 2026</span>
+            </div>
+            <div class="entry-subheader">
+              <span class="entry-role">IT Support Intern</span>
+              <span class="entry-location">Westwood, MA</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Handled incoming phone support and walked students and staff through technical troubleshooting steps.</li>
+              <li>Diagnosed and resolved hardware, software, and account issues to keep classroom technology running smoothly.</li>
+              <li>Logged support tickets and escalated complex network or device issues to full-time IT staff.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-header">
+              <h3 class="entry-title">Courageous Sailing</h3>
+              <span class="entry-date">July 2023 &ndash; August 2023</span>
+            </div>
+            <div class="entry-subheader">
+              <span class="entry-role">Instructor in Training</span>
+              <span class="entry-location">Charlestown, MA</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Assisted lead instructors in teaching foundational sailing techniques to groups of children ages 6 to 10.</li>
+              <li>Coached youth participants on teamwork, communication, and on-water safety during camp sessions and post-camp activities.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-header">
+              <h3 class="entry-title">Wholer Solar (ENTR 1500 Business Proposal)</h3>
+              <span class="entry-date">Fall 2026</span>
+            </div>
+            <div class="entry-subheader">
+              <span class="entry-role">Team Member</span>
+              <span class="entry-location">UMass Lowell</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Collaborated with a four-person team to design a business plan for a $40 to $75 portable off-grid solar charging kit targeting outdoor recreation and disaster relief.</li>
+              <li>Researched bill-of-materials pricing (5W monocrystalline solar panel, Li-Po battery, PCB charge controller) to build unit economics and pricing strategy.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-category">Technical</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Microsoft Excel</span>
+              <span class="skill-tag">Microsoft Access</span>
+              <span class="skill-tag">Microsoft Word</span>
+              <span class="skill-tag">Microsoft PowerPoint</span>
+              <span class="skill-tag">Basic IT Troubleshooting</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Certifications</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">StarGuard Lifeguard</span>
+              <span class="skill-tag">CPR/AED</span>
+              <span class="skill-tag">First Aid</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Languages</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">English (Native)</span>
+              <span class="skill-tag">Spanish (Conversational)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-header">
+              <h3 class="entry-title">University of Massachusetts Lowell</h3>
+              <span class="entry-date">Expected May 2030</span>
+            </div>
+            <div class="entry-subheader">
+              <span class="entry-role">Bachelor of Science in Business Administration</span>
+              <span class="entry-location">Lowell, MA</span>
+            </div>
+            <p class="entry-meta-line"><strong>GPA:</strong> 3.3</p>
+            <p class="entry-meta-line">
+              <strong>Relevant Coursework:</strong> Business Information Systems (MIST 2010), Entrepreneurship (ENTR 1500), Computer Information Systems
+            </p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-header">
+              <h3 class="entry-title">Westwood High School</h3>
+              <span class="entry-date">May 2026</span>
+            </div>
+            <div class="entry-subheader">
+              <span class="entry-role">High School Diploma</span>
+              <span class="entry-location">Westwood, MA</span>
+            </div>
+            <p class="entry-meta-line">
+              <strong>Athletics &amp; Leadership:</strong> Varsity Football (Starting Lineman/Linebacker), Varsity Lacrosse, Varsity Basketball Assistant Manager (tracked player statistics and reviewed game film with coaching staff)
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests" class="section">
+      <div class="container">
+        <h2 class="section-title">Interests</h2>
+        <div class="skill-tags">
+          <span class="skill-tag">Weight Lifting</span>
+          <span class="skill-tag">Electric Guitar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <a href="mailto:mzaf2020@gmail.com" id="emailAddress">mzaf2020@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">Copied!</span>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/michael-zafiropoulos-31aba1442"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              linkedin.com/in/michael-zafiropoulos-31aba1442
+            </a>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">Location</span>
+            <span>Westwood, MA / Lowell, MA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="currentYear"></span> Michael P. Zafiropoulos
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Set current year in footer
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile navigation menu toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        // Close mobile menu when a navigation link is clicked
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Highlight active navigation link based on scroll position
+      const sections = document.querySelectorAll("main section[id]");
+      const navItems = document.querySelectorAll(".nav-links a");
+
+      function updateActiveNav() {
+        let currentId = "";
+        const scrollPosition = window.scrollY + 120;
+
+        sections.forEach(function (section) {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            currentId = section.getAttribute("id");
+          }
+        });
+
+        navItems.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      window.addEventListener("load", updateActiveNav);
+
+      // Copy email button using execCommand for iframe compatibility
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+      const emailText = "mzaf2020@gmail.com";
+
+      if (copyBtn && copyFeedback) {
+        let feedbackTimer = null;
+
+        copyBtn.addEventListener("click", function () {
+          try {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = emailText;
+            tempInput.setAttribute("readonly", "");
+            tempInput.style.position = "absolute";
+            tempInput.style.left = "-9999px";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            copyFeedback.classList.add("visible");
+            if (feedbackTimer) {
+              clearTimeout(feedbackTimer);
+            }
+            feedbackTimer = setTimeout(function () {
+              copyFeedback.classList.remove("visible");
+            }, 2000);
+          } catch (err) {
+            copyFeedback.textContent = "Unable to copy";
+            copyFeedback.classList.add("visible");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
